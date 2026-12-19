@@ -135,19 +135,8 @@
             "type": "line",
             "x": "year",
             "y": "share_of_value_pct",
-            "stroke": "#15803d",
-            "strokeWidth": 2.5,
-            "filter": {
-              "field": "denomination",
-              "eq": "$100"
-            }
-          },
-          {
-            "type": "dot",
-            "x": "year",
-            "y": "share_of_value_pct",
-            "fill": "#15803d",
-            "r": 3,
+            "stroke": "#111827",
+            "strokeWidth": 1.5,
             "filter": {
               "field": "denomination",
               "eq": "$100"
