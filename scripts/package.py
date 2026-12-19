@@ -15,7 +15,7 @@ pkg = {
         "Federal Reserve notes", "paper money statistics", "dollar bills in circulation", "cash use United States", "banknote volume value",
         "Federal Reserve currency data", "$1 bills vs $100 bills",
     ],
-    "licenses": [{"name": "other-pd", "title": "US Government work (Federal Reserve Board), public domain in the US. Credit the Board of Governors of the Federal Reserve System.",
+    "licenses": [{"name": "other-pd", "title": "Public domain (Federal Reserve Board website terms: may be copied and distributed without permission). Credit the Board of Governors of the Federal Reserve System.",
                   "path": "https://www.federalreserve.gov/disclaimer.htm"}],
     "sources": [{"title": "Board of Governors of the Federal Reserve System, Currency in Circulation: Value and Volume", "path": PAGE},
                 {"title": "Currency in Circulation: Volume", "path": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm"}],
@@ -30,7 +30,7 @@ pkg = {
                constraints={"enum": ["$1", "$2", "$5", "$10", "$20", "$50", "$100", "$500 and over", "Total"]}),
              F("value_billion_usd", "number", "Value of the notes in circulation, billions of dollars."),
              F("notes_billion", "number", "Number of notes in circulation, billions."),
-             F("share_of_value_pct", "number", "This denomination's share of the total value, in percent."),
+             F("share_of_value_pct", "number", "This denomination's share of the total value, in percent (rounded; shares may not sum to exactly 100)."),
          ], "primaryKey": ["year", "denomination"]}},
     ],
     "views": [{

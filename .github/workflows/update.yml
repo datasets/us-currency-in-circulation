@@ -1,5 +1,5 @@
 # Re-downloads the Federal Reserve Board's currency-in-circulation tables and rebuilds data/*.csv.
-# The Fed adds one year at a time (the 2025 figures came on 5 March 2026), so this runs quarterly (5th of Jan, Apr, Jul, Oct, 08:11 UTC).
+# The Fed adds one year at a time (the 2025 figures came in early March 2026), so this runs quarterly (5th of Jan, Apr, Jul, Oct, 08:11 UTC).
 # The fetch fails loudly on an HTTP error or a file that is not the table; the build fails on a changed header, a wrong
 # number of columns or denominations that don't add up to the total; the data gate (datasets/datapressr) blocks a shrunk
 # or broken file. When the data changed it commits to main and opens an issue for an agent to update the quoted figures.

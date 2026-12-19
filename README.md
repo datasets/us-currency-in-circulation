@@ -12,17 +12,18 @@ $100 bills now make up 83% of the value of US paper money in circulation, up fro
 
 ## Caveats
 
-- **Includes notes no longer issued,** such as the $500 to $10,000 notes (about $300 million left) and old US notes, as the Fed's tables do.
-- **Rounded at source:** values to $0.1 billion and notes to 0.1 billion, so small denominations move in coarse steps.
+- **Counts every note outside the Treasury and the Federal Reserve Banks,** wherever it is held, including abroad and in bank vaults, so it is not the cash Americans carry.
+- **Includes notes no longer issued,** such as the $500 to $10,000 notes (about $300 million left) and United States Notes, a type last issued in 1971, as the Fed's tables do.
+- **Rounded at source:** values to $0.1 billion and notes to 0.1 billion (the $500-and-over count to 0.0001 billion), so small denominations move in coarse steps, and denominations and shares don't always add exactly to the total.
 
 ## Source and licence
 
 Board of Governors of the Federal Reserve System, Currency in Circulation: [Value](https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm) and [Volume](https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm) (text files `coin_currcircvalue.txt` and `coin_currcircvolume.txt`), retrieved 19 December 2026 and archived in `archive/`.
 
-US Government work, public domain in the US. Credit the Board of Governors of the Federal Reserve System.
+Public domain: the Fed's [website terms](https://www.federalreserve.gov/disclaimer.htm) say Board information may be copied and distributed without permission. Credit the Board of Governors of the Federal Reserve System.
 
 Changes made here: the two fixed-width tables joined into one long table and the share of total value added.
 
 ## Upkeep
 
-Living: updated quarterly. A GitHub Actions workflow re-downloads the Fed's tables at the start of each quarter, rebuilds `data/`, checks it with the DataPressr data gate and commits any change. The Fed adds one year at a time (the 2025 figures were posted on 5 March 2026).
+Living: updated quarterly. A GitHub Actions workflow re-downloads the Fed's tables at the start of each quarter, rebuilds `data/`, checks it with the DataPressr data gate and commits any change. The Fed adds one year at a time (the 2025 figures were posted in early March 2026).
