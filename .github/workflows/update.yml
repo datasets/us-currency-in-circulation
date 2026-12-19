@@ -1,0 +1,43 @@
+# Re-downloads the Federal Reserve Board's currency-in-circulation tables and rebuilds data/*.csv.
+# The Fed adds one year at a time (the 2025 figures came on 5 March 2026), so this runs quarterly (5th of Jan, Apr, Jul, Oct, 08:11 UTC).
+# The fetch fails loudly on an HTTP error or a file that is not the table; the build fails on a changed header, a wrong
+# number of columns or denominations that don't add up to the total; the data gate (datasets/datapressr) blocks a shrunk
+# or broken file. When the data changed it commits to main and opens an issue for an agent to update the quoted figures.
+name: update
+on:
+  schedule:
+    - cron: "11 8 5 1,4,7,10 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch the Fed tables
+        run: python3 scripts/fetch.py
+      - name: Build CSVs
+        run: python3 scripts/build.py
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit to main when the data changed; flag the quoted figures for an agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Data unchanged; nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Rebuild from new Federal Reserve currency data"
+          git push origin HEAD:main
+          gh issue create --title "us-currency-in-circulation refreshed on $(date -u +%F): update the quoted figures" --body "The Fed added or revised a year; the data gate passed and it is on main. For an agent (no human review needed): update README.md (lede and What stands out, latest-year figures), the datapackage.json description and view title (scripts/package.py, then python3 scripts/package.py), and fact-check each changed number against data/."
