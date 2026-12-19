@@ -25,7 +25,7 @@ def table(name, head_re, split):
         vals = [D(v.replace(",", "")) for v in split(rest)]
         if len(vals) != 9:
             raise SystemExit(f"{name} {year}: {len(vals)} values")
-        if abs(sum(vals[:8]) - vals[8]) > D("0.45")  # eight values each rounded to 0.1:
+        if abs(sum(vals[:8]) - vals[8]) > D("0.45"):  # eight values each rounded to 0.1
             raise SystemExit(f"{name} {year}: denominations sum to {sum(vals[:8])}, total {vals[8]}")
         out[int(year)] = vals
     return out

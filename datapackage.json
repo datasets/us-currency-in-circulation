@@ -21,7 +21,7 @@
   "licenses": [
     {
       "name": "other-pd",
-      "title": "US Government work (Federal Reserve Board), public domain in the US. Credit the Board of Governors of the Federal Reserve System.",
+      "title": "Public domain (Federal Reserve Board website terms: may be copied and distributed without permission). Credit the Board of Governors of the Federal Reserve System.",
       "path": "https://www.federalreserve.gov/disclaimer.htm"
     }
   ],
@@ -98,7 +98,7 @@
           {
             "name": "share_of_value_pct",
             "type": "number",
-            "description": "This denomination's share of the total value, in percent."
+            "description": "This denomination's share of the total value, in percent (rounded; shares may not sum to exactly 100)."
           }
         ],
         "primaryKey": [
